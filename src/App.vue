@@ -11,11 +11,11 @@
 
       <div class="quote-box">
         <div class="quote-text">
-          <svg class="quote-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+          <svg class="quote-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor"><path d="M18 7h-3l-2 4v6h6v-6h-3zM8 7H5l-2 4v6h6v-6H8z"/></svg>
           <div class="quote-content">
             <p>گۆھەرنى ئالغۇچە تاشتىن ،<br class="mob-br"> نى سەۋدا ئۆتەر باشتىن</p>
           </div>
-          <svg class="quote-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" style="align-self: flex-end;"><path d="M18 7h-3l-2 4v6h6v-6h-3zM8 7H5l-2 4v6h6v-6H8z"/></svg>
+          <svg class="quote-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" style="align-self: flex-end;"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
         </div>
       </div>
 
@@ -183,12 +183,14 @@ onMounted(() => {
     offCtx.fill()
   }
 
-  // 初始偏移：让旋转中心对齐画面中心
-  if (w < h) {
-    ctx.translate(w, h)
-  } else {
-    ctx.translate(w, 0)
-  }
+  // 随机旋转方向
+  const direction = Math.random() > 0.5 ? 1 : -1
+  const rotAngle = 0.025 * Math.PI / 180 * direction
+
+  // 随机旋转中心（四个角落之一）
+  const corners = [[0, 0], [w, 0], [0, h], [w, h]]
+  const corner = corners[Math.floor(Math.random() * 4)]
+  ctx.translate(corner[0], corner[1])
 
   let frameCount = 0
 
@@ -204,7 +206,7 @@ onMounted(() => {
     }
 
     // 微旋转产生星轨效果
-    ctx.rotate(0.025 * Math.PI / 180)
+    ctx.rotate(rotAngle)
 
     requestAnimationFrame(animate)
   }
@@ -222,11 +224,8 @@ onMounted(() => {
     trails.height = h
     ctx.fillStyle = 'rgba(0,0,0,1)'
     ctx.fillRect(0, 0, w, h)
-    if (w < h) {
-      ctx.translate(w, h)
-    } else {
-      ctx.translate(w, 0)
-    }
+    const newCorner = corners[Math.floor(Math.random() * 4)]
+    ctx.translate(newCorner[0], newCorner[1])
   }
   window.addEventListener('resize', resizeHandler)
 })
@@ -282,7 +281,7 @@ onUnmounted(() => {
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 60vh;
+  height: 100%;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
   z-index: -1;
   pointer-events: none;
